@@ -8,9 +8,6 @@ export const SUPPLIER_WEIGHTS = {
   communicationScore: 0.1,
 };
 
-/**
- * Weighted Supplier Reliability Score (0-100)
- */
 export function calculateSupplierScore(supplier: SupplierQuote): number {
   const weighted =
     supplier.priceScore * SUPPLIER_WEIGHTS.priceScore +

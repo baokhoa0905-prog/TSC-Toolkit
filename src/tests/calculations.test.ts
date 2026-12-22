@@ -9,9 +9,9 @@ import {
   calculateThreeScenarios,
   evaluateProposalHealth,
 } from "@/lib/calculations";
-import { DEFAULT_PROPOSAL } from "@/store/useProposalStore";
+import { SAMPLE_PROPOSAL_1 } from "@/store/useProposalStore";
 
-describe("TSC Startup Toolkit — Core Calculation Engine", () => {
+describe("TSC Startup Toolkit v2 — Core Calculation Engine", () => {
   it("guards against zero or negative contribution margin in Operating BEP", () => {
     expect(calculateOperatingBreakEven(1000000, 50000, 50000)).toBeNull();
     expect(calculateOperatingBreakEven(1000000, 40000, 50000)).toBeNull();
@@ -38,10 +38,10 @@ describe("TSC Startup Toolkit — Core Calculation Engine", () => {
 
   it("enforces Golden Rule TBD exclusion in cost summary", () => {
     const withTbd = [
-      ...DEFAULT_PROPOSAL.costItems,
+      ...SAMPLE_PROPOSAL_1.costItems,
       {
         id: "tbd-1",
-        name: "Unknown Customs",
+        name: "Unknown Freight",
         costType: "Fixed" as const,
         description: "Waiting quote",
         unit: "lần",
@@ -66,6 +66,8 @@ describe("TSC Startup Toolkit — Core Calculation Engine", () => {
   it("detects negative Sales Gap in Marketing Funnel", () => {
     const funnel = calculateMarketingFunnel(
       {
+        positioning: "",
+        channels: [],
         expectedReach: 1000,
         estimatedCrPercent: 5,
         marketingSpendVnd: 500000,
@@ -82,8 +84,8 @@ describe("TSC Startup Toolkit — Core Calculation Engine", () => {
     expect(funnel.isFunnelSufficient).toBe(false);
   });
 
-  it("produces valid BOD Feasibility Scorecard for default proposal", () => {
-    const scorecard = evaluateProposalHealth(DEFAULT_PROPOSAL);
+  it("produces Ready for BOD scorecard for sample proposal", () => {
+    const scorecard = evaluateProposalHealth(SAMPLE_PROPOSAL_1);
     expect(scorecard.totalScore).toBeGreaterThanOrEqual(75);
     expect(scorecard.grade).toBe("Ready for BOD");
   });

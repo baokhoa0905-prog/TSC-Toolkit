@@ -9,9 +9,6 @@ export const OPPORTUNITY_WEIGHTS: Record<keyof OpportunityScoreInput, number> = 
   commercialPotential: 0.2,
 };
 
-/**
- * Weighted Opportunity Score on a 0-100 scale
- */
 export function calculateOpportunityScore(input: OpportunityScoreInput): number {
   const weightedSum =
     input.problemSeverity * OPPORTUNITY_WEIGHTS.problemSeverity +
@@ -24,13 +21,10 @@ export function calculateOpportunityScore(input: OpportunityScoreInput): number 
   return Math.round((weightedSum / 5) * 100);
 }
 
-/**
- * RICE = (Reach * Impact * (Confidence / 100)) / Effort
- */
-export function calculateRiceScore(feature: RiceFeature): number | null {
-  if (feature.effort <= 0 || feature.reach < 0) return null;
+export function calculateRiceScore(feature: RiceFeature): number {
+  if (feature.effort <= 0 || feature.reach < 0) return 0;
   const conf = Math.min(100, Math.max(0, feature.confidence)) / 100;
-  return Number(((feature.reach * feature.impact * conf) / feature.effort).toFixed(2));
+  return Number(((feature.reach * feature.impact * conf) / feature.effort).toFixed(1));
 }
 
 export function calculateBomUnitCost(bom: BomComponent[]): {

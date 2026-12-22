@@ -85,9 +85,6 @@ export function summarizeCosts(
   };
 }
 
-/**
- * Target Price = Unit Cost / (1 - Target Margin)
- */
 export function calculateTargetPrice(
   unitCost: number,
   targetMarginPercent: number
@@ -98,9 +95,6 @@ export function calculateTargetPrice(
   return Math.ceil(unitCost / (1 - targetMarginPercent / 100));
 }
 
-/**
- * Operating Break-Even Qty = Total Fixed Costs / (Selling Price - Variable Cost per Unit)
- */
 export function calculateOperatingBreakEven(
   fixedCosts: number,
   sellingPrice: number,
@@ -113,10 +107,6 @@ export function calculateOperatingBreakEven(
   return Math.ceil(fixedCosts / cm);
 }
 
-/**
- * Cash Break-Even Qty = Total Production Cost / Selling Price
- * Minimum units sold to recover 100% of total batch cash outlay.
- */
 export function calculateCashBreakEven(
   totalProductionCost: number,
   sellingPrice: number
@@ -223,14 +213,8 @@ export function calculateFinancialMetrics(params: {
   };
 }
 
-/**
- * Standardized BOD 3-Scenario Financial Matrix (Locked at 50% / 80% / 100%)
- */
 export function calculateThreeScenarios(metrics: FinancialMetrics): ScenarioRow[] {
-  const benchmarks: Array<{
-    label: ScenarioRow["label"];
-    rate: number;
-  }> = [
+  const benchmarks: Array<{ label: ScenarioRow["label"]; rate: number }> = [
     { label: "Pessimistic (50%)", rate: 0.5 },
     { label: "Realistic (80%)", rate: 0.8 },
     { label: "Optimistic (100%)", rate: 1.0 },
@@ -261,15 +245,12 @@ export function calculateThreeScenarios(metrics: FinancialMetrics): ScenarioRow[
   });
 }
 
-/**
- * What-If Stress-Test Simulator
- */
 export function simulateWhatIf(
   base: FinancialMetrics,
   deltas: {
-    materialCostDeltaPercent: number; // e.g. +15
-    sellingPriceDeltaPercent: number; // e.g. -10
-    sellThroughOverridePercent: number; // e.g. 65
+    materialCostDeltaPercent: number;
+    sellingPriceDeltaPercent: number;
+    sellThroughOverridePercent: number;
   }
 ) {
   const adjustedVariableTotal =

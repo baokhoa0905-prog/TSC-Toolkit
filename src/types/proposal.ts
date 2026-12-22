@@ -1,5 +1,4 @@
 export type EvidenceStatus = "A" | "R" | "V" | "T";
-export type FieldPriority = "REQ" | "REC" | "OPT";
 export type DevelopmentStage = "Idea" | "Research" | "Prototype" | "Tested";
 export type ProductionMode = "DIY" | "Outsourced" | "Hybrid";
 export type ProductCategory =
@@ -14,32 +13,64 @@ export type ProductCategory =
 export type CostType = "Variable" | "Fixed" | "One-time" | "Contingency";
 export type Recommendation = "Approve" | "Research Further" | "Revise";
 
-export interface EvidenceRecord {
-  id: string;
-  fieldKey: string;
-  claim: string;
-  status: EvidenceStatus;
-  sourceUrl?: string;
-  verifiedDate?: string;
-  notes?: string;
-}
+export type ToolkitTab =
+  | "dashboard"
+  | "discover"
+  | "market"
+  | "customer"
+  | "product"
+  | "sourcing"
+  | "finance"
+  | "marketing"
+  | "operations"
+  | "proposal";
 
 export interface OpportunityScoreInput {
-  problemSeverity: number; // 1-5
-  frequency: number; // 1-5
-  marketReach: number; // 1-5
-  solutionFeasibility: number; // 1-5
-  teamAdvantage: number; // 1-5
-  commercialPotential: number; // 1-5
+  problemSeverity: number;
+  frequency: number;
+  marketReach: number;
+  solutionFeasibility: number;
+  teamAdvantage: number;
+  commercialPotential: number;
+}
+
+export interface ScamperNotes {
+  S: string;
+  C: string;
+  A: string;
+  M: string;
+  P: string;
+  E: string;
+  R: string;
+}
+
+export interface CompetitorItem {
+  id: string;
+  name: string;
+  priceVnd: number;
+  perceivedQuality: number; // 1-10
+  channel: string;
+  strengths: string;
+  marketGap: string;
+}
+
+export interface CustomerPersona {
+  name: string;
+  ageRange: string;
+  profile: string;
+  disposableBudget: string;
+  interests: string;
+  buyingMotivation: string;
+  purchaseBarriers: string;
 }
 
 export interface RiceFeature {
   id: string;
   name: string;
-  reach: number; // users/month or campaign reach
+  reach: number;
   impact: 0.25 | 0.5 | 1 | 2 | 3;
-  confidence: number; // 0-100 (%)
-  effort: number; // person-days or hours (>0)
+  confidence: number;
+  effort: number;
 }
 
 export interface BomComponent {
@@ -65,7 +96,6 @@ export interface SupplierQuote {
   paymentTerms: string;
   evidenceStatus: EvidenceStatus;
   quoteUrl?: string;
-  // Scores 1-5 for weighted supplier scoring
   priceScore: number;
   qualityScore: number;
   leadTimeScore: number;
@@ -81,14 +111,16 @@ export interface CostLineItem {
   unit: string;
   qty: number;
   unitCost: number;
-  isTbd: boolean; // Golden Rule: NEVER enter 0 VND for unknown cost
+  isTbd: boolean;
   evidenceStatus: EvidenceStatus;
   sourceUrl?: string;
 }
 
 export interface MarketingFunnelInput {
+  positioning: string;
+  channels: string[];
   expectedReach: number;
-  estimatedCrPercent: number; // e.g., 4.5 for 4.5%
+  estimatedCrPercent: number;
   marketingSpendVnd: number;
   newCustomersAcquired: number;
   discountPercent: number;
@@ -101,6 +133,17 @@ export interface OperationsInput {
   minutesPerUnitDiy: number;
   availableDays: number;
   hoursPerDayPerWorker: number;
+  storageAndQcPlan: string;
+}
+
+export interface MilestoneItem {
+  id: string;
+  phase: string;
+  deliverable: string;
+  pic: string;
+  raciRole: "R" | "A" | "C" | "I";
+  deadline: string;
+  status: "To Do" | "In Progress" | "Blocked" | "Done";
 }
 
 export interface UnitEconomicsInput {
@@ -125,8 +168,8 @@ export interface RiskItem {
     | "Legal & IP"
     | "Marketing"
     | "Reputation";
-  probability: number; // 1-5
-  impact: number; // 1-5
+  probability: number;
+  impact: number;
   prevention: string;
   contingencyPlan: string;
   owner: string;
@@ -150,10 +193,20 @@ export interface ProductProposal {
   biggestChallenge: string;
   finalRecommendation: Recommendation;
 
+  // Discovery
+  observation: string;
+  painPoint: string;
+  solutionIdea: string;
+  scamper: ScamperNotes;
+  opportunityScore: OpportunityScoreInput;
+
   // Section 02
   coreConcept: string;
   technicalSpecs: string;
   usp: string;
+  customerJobs: string;
+  painRelievers: string;
+  gainCreators: string;
   ipCompliant: boolean;
   ipOriginNote: string;
 
@@ -166,26 +219,30 @@ export interface ProductProposal {
   validatedWtpMin: number;
   validatedWtpMax: number;
   surveySampleSize: number;
+  interestPercent: number;
   positiveIntentPercent: number;
   preorderCount: number;
+  persona: CustomerPersona;
+  competitors: CompetitorItem[];
 
-  // Section 04 - Production & Design
-  opportunityScore: OpportunityScoreInput;
+  // Section 04 - Product & Sourcing
   riceFeatures: RiceFeature[];
   bom: BomComponent[];
   suppliers: SupplierQuote[];
 
   // Section 05 - Finance
   plannedProductionQty: number;
-  expectedSalesQty: number; // Usually 80% realistic baseline
+  expectedSalesQty: number;
   sellingPriceVnd: number;
-  contingencyPercent: number; // 10-15%
+  contingencyPercent: number;
+  targetMarginInput: number;
   costItems: CostLineItem[];
   unitEconomics: UnitEconomicsInput;
 
   // Section 06 - Marketing & Ops
   marketing: MarketingFunnelInput;
   operations: OperationsInput;
+  milestones: MilestoneItem[];
 
   // Section 07 - Risk
   risks: RiskItem[];

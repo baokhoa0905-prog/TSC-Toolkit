@@ -5,11 +5,6 @@ export interface MarketSizingResult {
   impliedSomUnits: number | null;
 }
 
-/**
- * TAM = Potential Customers * ARPC
- * SAM = TAM * (samSharePercent / 100)
- * SOM = SAM * (somCapturePercent / 100)
- */
 export function calculateMarketSizing(
   potentialCustomers: number,
   arpcVnd: number,
@@ -31,9 +26,6 @@ export function calculateMarketSizing(
   return { tam, sam, som, impliedSomUnits };
 }
 
-/**
- * CAGR = (Ending / Beginning)^(1/years) - 1
- */
 export function calculateCagr(
   beginningValue: number,
   endingValue: number,
